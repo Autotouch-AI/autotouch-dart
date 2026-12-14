@@ -512,9 +512,7 @@ class Company {
 
   /// Parses a [Company] from a JSON object.
   factory Company.fromJson(Map<String, Object?> json) {
-    final rawEmployeeCount = json['employee_count'];
-    final employeeCount =
-        rawEmployeeCount == null ? null : rawEmployeeCount.toString();
+    final employeeCount = json['employee_count']?.toString();
 
     final rawCustom = json['custom_fields'];
     final parsedCustom = rawCustom is Map
