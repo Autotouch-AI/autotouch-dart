@@ -308,7 +308,8 @@ void main() {
 
       final mock = MockClient((request) async {
         calls.add('${request.method} ${request.url.path}');
-        if (request.method == 'POST' && request.url.path == '/api/leads/query') {
+        if (request.method == 'POST' &&
+            request.url.path == '/api/leads/query') {
           return _jsonResponse(<String, Object?>{
             'leads': <Object>[
               <String, Object?>{
@@ -369,7 +370,8 @@ void main() {
 
       final mock = MockClient((request) async {
         calls.add('${request.method} ${request.url.path}');
-        if (request.method == 'POST' && request.url.path == '/api/leads/query') {
+        if (request.method == 'POST' &&
+            request.url.path == '/api/leads/query') {
           return _jsonResponse(<String, Object?>{'leads': <Object>[]});
         }
         if (request.method == 'POST' && request.url.path == '/api/leads/') {

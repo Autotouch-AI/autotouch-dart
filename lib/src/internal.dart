@@ -7,7 +7,8 @@ import 'models.dart';
 String normalizeId(String value, String label) {
   final cleaned = value.trim();
   if (cleaned.isEmpty) {
-    throw ArgumentError.value(value, label, '$label must be a non-empty string.');
+    throw ArgumentError.value(
+        value, label, '$label must be a non-empty string.');
   }
   return cleaned;
 }
@@ -116,7 +117,11 @@ bool leadMatchesEmail(Lead lead, String targetEmailLower) {
     return true;
   }
   for (final entry in lead.emailAddresses) {
-    for (final candidate in <String?>[entry.address, entry.email, entry.value]) {
+    for (final candidate in <String?>[
+      entry.address,
+      entry.email,
+      entry.value
+    ]) {
       if (candidate != null &&
           candidate.trim().toLowerCase() == targetEmailLower) {
         return true;

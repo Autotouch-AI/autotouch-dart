@@ -104,8 +104,8 @@ class AutotouchClient {
     }
 
     if (body != null) {
-      final hasContentType = req.headers.keys
-          .any((key) => key.toLowerCase() == 'content-type');
+      final hasContentType =
+          req.headers.keys.any((key) => key.toLowerCase() == 'content-type');
       if (!hasContentType) {
         req.headers['Content-Type'] = 'application/json';
       }

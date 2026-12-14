@@ -72,9 +72,8 @@ String formatApiErrorMessage(
   if (detail != null) {
     return 'Autotouch API error ($statusCode): $detail';
   }
-  final suffix = reasonPhrase != null && reasonPhrase.isNotEmpty
-      ? ' $reasonPhrase'
-      : '';
+  final suffix =
+      reasonPhrase != null && reasonPhrase.isNotEmpty ? ' $reasonPhrase' : '';
   return 'Autotouch API error ($statusCode$suffix)';
 }
 
@@ -99,9 +98,8 @@ String? _extractErrorDetail(Object? body) {
       } else if (item is Map) {
         final msg = item['msg'];
         final loc = item['loc'];
-        final locText = loc is List
-            ? loc.map((part) => part.toString()).join('.')
-            : null;
+        final locText =
+            loc is List ? loc.map((part) => part.toString()).join('.') : null;
         if (locText != null &&
             locText.isNotEmpty &&
             msg is String &&

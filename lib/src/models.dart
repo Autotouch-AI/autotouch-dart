@@ -435,7 +435,9 @@ class LeadQueryResult {
     final rawLeads = json['leads'];
     final leads = rawLeads is List
         ? List<Lead>.unmodifiable(
-            rawLeads.whereType<Map>().map((item) => Lead.fromJson(asJsonMap(item))),
+            rawLeads
+                .whereType<Map>()
+                .map((item) => Lead.fromJson(asJsonMap(item))),
           )
         : const <Lead>[];
     return LeadQueryResult(
@@ -511,9 +513,8 @@ class Company {
   /// Parses a [Company] from a JSON object.
   factory Company.fromJson(Map<String, Object?> json) {
     final rawEmployeeCount = json['employee_count'];
-    final employeeCount = rawEmployeeCount == null
-        ? null
-        : rawEmployeeCount.toString();
+    final employeeCount =
+        rawEmployeeCount == null ? null : rawEmployeeCount.toString();
 
     final rawCustom = json['custom_fields'];
     final parsedCustom = rawCustom is Map
