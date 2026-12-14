@@ -1,0 +1,25 @@
+name: autotouch
+version: 0.1.0
+description: >-
+  Official Dart and Flutter SDK for Autotouch AI — manage leads, companies,
+  and auth via the Autotouch REST API.
+homepage: https://www.autotouch.ai
+repository: https://github.com/Autotouch-AI/autotouch-dart
+issue_tracker: https://github.com/Autotouch-AI/autotouch-dart/issues
+documentation: https://www.autotouch.ai/docs/api/quickstart
+topics:
+  - autotouch
+  - crm
+  - sales
+  - outbound
+  - api
+
+environment:
+  sdk: '>=3.2.0 <4.0.0'
+
+dependencies:
+  http: ^1.2.0
+
+dev_dependencies:
+  lints: ^4.0.0
+  test: ^1.25.0

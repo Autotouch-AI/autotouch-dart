@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    name: Analyze, Test, and Dry-Run Publish
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Dart
+        uses: dart-lang/setup-dart@v1
+        with:
+          sdk: stable
+
+      - name: Install dependencies
+        run: dart pub get
+
+      - name: Verify formatting
+        run: |
+          if ! dart format --output=none --set-exit-if-changed .; then
+            dart format .
+            git diff
+            exit 1
+          fi
+
+      - name: Analyze package
+        run: dart analyze --fatal-infos
+
+      - name: Run unit tests
+        run: dart test
+
+      - name: Dry-run pub publish
+        run: dart pub publish --dry-run
